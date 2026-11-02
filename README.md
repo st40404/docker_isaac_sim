@@ -87,7 +87,7 @@
 
  ### BeyondMimic 與 Isaac Lab 3.0
 
- 映像已換成 **Isaac Sim 6.2 + Isaac Lab 3.0.0**，用來在驅動 595.84 上啟動 RTX。`whole_body_tracking` 仍是 Isaac Lab 2.1 / 2.3 的 API（含先前拿掉 `dump_pickle` 的修補），**尚未移植到 Lab 3.0**。`./run.sh` 仍會嘗試 editable 安裝，但 `train.py` / `play.py` 不能直接沿用 2.3 的指令。
+ 映像是 **Isaac Sim 6.2 + Isaac Lab 3.0.0**，用來在驅動 595.84 上啟動 RTX。`whole_body_tracking` 的 `develop/pro6000` 已改成 Lab 3.0 的 PhysX 介面（RSL-RL 5 actor/critic）。既有 `--headless` 指令可以沿用。Lab 2.3 的 `model_*.pt` 無法接續訓練，需要重訓。
 
  `start-isaac` 不再強制 `--/renderer/active=Storm`。6.2 使用預設 RTX；5.1 上強制 Storm 仍會載入 `rtx.scenedb` 並在 595 驅動崩潰。
 
