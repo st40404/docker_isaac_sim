@@ -30,6 +30,14 @@
    ```bash
    ./run.sh
    ```
+   SSH 斷線會關掉這個終端裡的 `./run.sh`，訓練會一起停。在 server 上先開 tmux，再在該畫面裡執行 `./run.sh`：
+   ```bash
+   tmux new -s train
+   ```
+   斷線後重新 SSH 進 server，接回同一個畫面：
+   ```bash
+   tmux attach -t train
+   ```
 
  ## Isaac Lab（已內建於映像檔）
  * 版本：`v3.0.0`（對應 Isaac Sim 6.2）
