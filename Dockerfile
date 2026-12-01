@@ -158,6 +158,9 @@ RUN TERM=xterm "${ISAACLAB_PATH}/isaaclab.sh" --install \
 RUN "${ISAACLAB_PATH}/_isaac_sim/python.sh" -m pip install --no-cache-dir -U huggingface_hub
 RUN "${ISAACLAB_PATH}/_isaac_sim/python.sh" -m pip install --no-cache-dir -U wandb
 RUN "${ISAACLAB_PATH}/_isaac_sim/python.sh" -m pip install --no-cache-dir -U tensorboard
+# Isaac Sim 5.1 的 torch 沒有 is_structseq_instance。rsl-rl 若裝到更新的 tensordict，
+# train.py 會在 import 時失敗。0.11.0 是 5.1 可用的版本，放在其它 pip 之後避免被升級。
+RUN "${ISAACLAB_PATH}/_isaac_sim/python.sh" -m pip install --no-cache-dir 'tensordict==0.11.0'
 RUN cat <<'EOF' > /usr/local/bin/huggingface-cli && chmod +x /usr/local/bin/huggingface-cli
 #!/usr/bin/env bash
 set -euo pipefail
